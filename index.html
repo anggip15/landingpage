@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Data Solusindo - Internet Cepat, Stabil & Terjangkau</title>
+  <meta name="description" content="PT Real Data Solusindo menyediakan layanan internet fiber optik 100% murni, simetris 1:1, tanpa batas kuota (No FUP) untuk rumah dan bisnis di Tangerang, Kronjo, Muncung, Kemiri, Rajeg, dan sekitarnya." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://datarealsolution.net/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Real Data Solusindo - Internet Cepat, Stabil & Terjangkau" />
+  <meta property="og:description" content="Koneksi internet fiber optik super cepat, simetris 1:1, dan unlimited tanpa FUP untuk rumah maupun bisnis." />
+  <meta property="og:url" content="https://datarealsolution.net/" />
+  <meta property="og:image" content="/images/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Real Data Solusindo - Internet Cepat, Stabil & Terjangkau" />
+  <meta name="twitter:description" content="Koneksi internet fiber optik super cepat, simetris 1:1, dan unlimited tanpa FUP." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.bunny.net" />
+  <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,800" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-red-600 selection:text-white" x-data="landingApp" @keydown.escape.window="ticketModal = false; legalModal = null">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-red-700 via-rose-600 to-red-800 text-white text-xs md:text-sm py-2 px-4 text-center font-medium shadow-sm">
+    <span>🚀 Nikmati promo instalasi cepat & diskon langganan s/d 20% bulan ini!</span>
+    <a href="#paket" class="underline ml-2 font-bold hover:text-red-200">Pilih Paket Promo</a>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-3 group flex-shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-white p-1 border border-red-100 shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform overflow-hidden flex-shrink-0">
+          <img src="/images/logo.png" alt="Real Data Solusindo" class="w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col justify-center text-left">
+          <span class="text-base sm:text-lg font-black tracking-tight text-slate-900 leading-none">
+            REAL DATA <span class="text-red-600">SOLUSINDO</span>
+          </span>
+          <span class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1 leading-none">High Speed Internet Provider</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold text-slate-600">
+        <a href="#beranda" class="hover:text-red-600 transition-colors">Beranda</a>
+        <a href="#keunggulan" class="hover:text-red-600 transition-colors">Keunggulan</a>
+        <a href="#paket" class="hover:text-red-600 transition-colors">Paket Internet</a>
+        <a href="#jangkauan" class="hover:text-red-600 transition-colors">Cek Area</a>
+        <a href="#faq" class="hover:text-red-600 transition-colors">FAQ</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-2 flex-shrink-0">
+        <button @click="ticketModal = true" class="px-3 py-2 text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-colors flex items-center gap-1.5 border border-red-200 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <span>Lapor Gangguan</span>
+        </button>
+        <a href="#daftar" class="px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 active:scale-95 rounded-xl shadow-md shadow-red-600/30 transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <span>Pasang Sekarang</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+      <button @click="mobileMenu = !mobileMenu" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Menu">
+        <svg x-show="!mobileMenu" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        <svg x-show="mobileMenu" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div x-show="mobileMenu" x-cloak class="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3">
+      <a href="#beranda" @click="mobileMenu = false" class="block py-2 text-base font-semibold text-slate-700">Beranda</a>
+      <a href="#keunggulan" @click="mobileMenu = false" class="block py-2 text-base font-semibold text-slate-700">Keunggulan</a>
+      <a href="#paket" @click="mobileMenu = false" class="block py-2 text-base font-semibold text-slate-700">Paket Internet</a>
+      <a href="#jangkauan" @click="mobileMenu = false" class="block py-2 text-base font-semibold text-slate-700">Cek Area</a>
+      <a href="#faq" @click="mobileMenu = false" class="block py-2 text-base font-semibold text-slate-700">FAQ</a>
+      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+        <button @click="ticketModal = true; mobileMenu = false" class="w-full py-2.5 text-center font-bold text-red-600 bg-red-50 rounded-xl border border-red-200">Lapor Gangguan</button>
+        <a href="#daftar" @click="mobileMenu = false" class="w-full py-2.5 text-center font-bold text-white bg-red-600 rounded-xl shadow-md shadow-red-600/20">Pasang Baru</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-red-50/50 via-white to-slate-50">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-100/80 border border-red-200 text-red-700 text-xs md:text-sm font-bold mb-6">
+        <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+        100% Fiber Optic Murni & Simetris 1:1
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-[1.2] max-w-4xl mx-auto pb-1">
+        Koneksi Internet Super Cepat, <span class="bg-gradient-to-r from-red-600 via-rose-600 to-red-800 bg-clip-text text-transparent inline-block pr-1">Tanpa Batas Kuota FUP</span>.
+      </h1>
+
+      <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        Nikmati kestabilan jaringan internet fiber optik untuk streaming 4K, gaming anti-lag, WFH, hingga kebutuhan bisnis Anda bersama Real Data Solusindo.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#paket" class="w-full sm:w-auto px-8 py-3.5 text-base font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2">
+          <span>Lihat Pilihan Paket</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <button @click="ticketModal = true" class="w-full sm:w-auto px-6 py-3.5 text-base font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>Lapor Gangguan</span>
+        </button>
+        <a href="#jangkauan" class="w-full sm:w-auto px-6 py-3.5 text-base font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Cek Area</span>
+        </a>
+      </div>
+
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto pt-10 border-t border-slate-200">
+        <div><p class="text-3xl font-black text-slate-900">99.8%</p><p class="text-sm font-medium text-slate-500 mt-1">Uptime Jaringan</p></div>
+        <div><p class="text-3xl font-black text-red-600">1:1</p><p class="text-sm font-medium text-slate-500 mt-1">Simetris Download : Upload</p></div>
+        <div><p class="text-3xl font-black text-slate-900">24/7</p><p class="text-sm font-medium text-slate-500 mt-1">Respon Cepat Teknisi</p></div>
+        <div><p class="text-3xl font-black text-red-600">0 FUP</p><p class="text-sm font-medium text-slate-500 mt-1">Unlimited Kuota Murni</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan Section -->
+  <section id="keunggulan" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3.5 py-1.5 rounded-full">Mengapa Memilih Kami</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Kualitas Koneksi Terbaik Tanpa Kompromi</h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">Infrastruktur modern yang dibangun khusus untuk memberikan pengalaman internet tanpa hambatan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div data-aos="fade-up" data-aos-delay="100" class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-red-300 hover:shadow-xl hover:shadow-red-500/5 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-red-600/10 text-red-600 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Ultra Fast Fiber Optic</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Menggunakan kabel serat optik murni hingga ke dalam rumah (FTTH), meminimalkan gangguan cuaca dan distorsi sinyal.</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="200" class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-red-300 hover:shadow-xl hover:shadow-red-500/5 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-rose-600/10 text-rose-600 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Benar-Benar Unlimited</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Bebas dari batasan kuota (Fair Usage Policy). Kecepatan internet Anda stabil 24 jam dari awal bulan hingga akhir bulan.</p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="300" class="p-8 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-red-300 hover:shadow-xl hover:shadow-red-500/5 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-orange-600/10 text-orange-600 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">Respon Cepat Teknisi</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Tim bantuan teknisi dan Customer Care lokal yang siap siaga memastikan setiap kendala ditangani dalam hitungan jam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Internet Section (21 Paket dengan Filter Kategori Area) -->
+  <section id="paket" class="py-20 bg-slate-50 border-y border-slate-200" data-aos="fade-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-100/60 px-3.5 py-1.5 rounded-full">Katalog Paket Internet</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Pilihan Paket Sesuai Kebutuhan & Area Anda</h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">Koneksi 100% serat optik simetris dengan harga transparan tanpa batas kuota (No FUP).</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <template x-for="area in areas" :key="area">
+          <button type="button" @click="activeArea = area"
+            :class="activeArea === area ? 'bg-red-600 text-white shadow-md shadow-red-600/30 font-bold' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-semibold'"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-all duration-200 cursor-pointer">
+            <span x-text="area"></span>
+            <span x-show="area === 'Muncung'" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-amber-400 text-slate-950 font-black">Hot</span>
+          </button>
+        </template>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        <template x-for="pkg in filteredPackages" :key="pkg.id">
+          <div class="relative flex flex-col bg-white rounded-3xl p-8 transition-all hover:shadow-xl"
+               :class="pkg.popular ? 'border-2 border-red-600 shadow-xl shadow-red-600/10 lg:scale-105 z-10' : 'border border-slate-200 shadow-sm'">
+            <div x-show="pkg.popular" class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold tracking-wide uppercase px-4 py-1 rounded-full shadow-md whitespace-nowrap">
+              BEST SELLER & FAVORIT
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase"
+                    :class="pkg.popular ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700'"
+                    x-text="pkg.name"></span>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200" x-text="pkg.area"></span>
+            </div>
+
+            <div>
+              <h3 class="text-3xl font-black text-slate-900 mt-4" x-text="pkg.speed"></h3>
+              <p class="text-slate-500 text-xs mt-1 leading-relaxed min-h-[32px]" x-text="pkg.description"></p>
+            </div>
+
+            <div class="my-6">
+              <span class="text-3xl sm:text-4xl font-black text-slate-900">Rp <span x-text="formatPrice(pkg.price)"></span></span>
+              <span class="text-slate-500 text-xs font-medium">/ bulan</span>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-6 flex-1">
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> <span>Kecepatan Hingga <span x-text="pkg.speed"></span> Simetris</span></li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> 100% Kuota Unlimited (Tanpa FUP)</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Termasuk Sewa WiFi ONT Modem</li>
+              <li class="flex items-center gap-2.5"><svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Bantuan Teknisi Lapangan Standby</li>
+            </ul>
+
+            <a href="#daftar" @click="form.packageName = pkg.name"
+               class="mt-8 block w-full py-3.5 text-center text-sm font-bold rounded-xl transition-all"
+               :class="pkg.popular ? 'text-white bg-red-600 hover:bg-red-700 shadow-md shadow-red-600/30' : 'text-red-600 bg-red-50 hover:bg-red-100'">
+              Pilih Paket Ini
+            </a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alur Pemasangan 3 Langkah -->
+  <section class="py-20 bg-white" data-aos="fade-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3.5 py-1.5 rounded-full">Alur Registrasi Cepat</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Pasang Internet Cepat Hanya dalam 3 Langkah</h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">Proses survei cepat, instalasi kabel rapi, dan verifikasi langsung oleh tim teknisi bersertifikat.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div data-aos="fade-up" data-aos-delay="100" class="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 hover:shadow-xl hover:border-red-200 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-4xl font-black text-red-600/20">01</span>
+              <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Cek Area & Pilih Paket</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Pastikan lokasi rumah Anda sudah terjangkau tiang ODP fiber kami, tentukan paket kecepatan yang Anda inginkan, lalu isi formulir pendaftaran online.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/60 text-xs font-bold text-red-600">Langkah Pertama →</div>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="200" class="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 hover:shadow-xl hover:border-red-200 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-4xl font-black text-red-600/20">02</span>
+              <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Survei & Instalasi Kabel</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Tim teknisi lapangan menghubungi Anda untuk konfirmasi jadwal. Penarikan kabel serat optik FTTH dilakukan rapi langsung dari tiang ke dalam ruangan Anda.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/60 text-xs font-bold text-red-600">Estimasi 1x24 Jam →</div>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="300" class="bg-slate-50 border border-slate-200/80 rounded-3xl p-8 hover:shadow-xl hover:border-red-200 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-4xl font-black text-red-600/20">03</span>
+              <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">Internet Aktif & Siap Pakai</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">Modem ONT Gigabit terpasang, redaman optik divalidasi tim NOC, dan jaringan WiFi siap dipakai sekeluarga dengan koneksi stabil tanpa batas kuota FUP.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/60 text-xs font-bold text-emerald-600">Langsung Online ✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cek Jangkauan Section -->
+  <section id="jangkauan" class="py-20 bg-white" data-aos="fade-up">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-tr from-slate-950 via-slate-900 to-red-950 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl border border-red-900/30">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-400/30 text-xs font-bold uppercase mb-4">Coverage Checker</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Cek Ketersediaan Tiang Jaringan di Lokasi Anda</h2>
+          <p class="text-slate-300 mt-4 text-base">Masukkan nama perumahan, kelurahan, atau kecamatan Anda (Muncung, Kemiri, Kedungdalem, Rajeg, GS, Pulau, Puri, dll) untuk verifikasi tiang ODP.</p>
+
+          <form @submit.prevent="checkCoverage()" class="mt-8 flex flex-col sm:flex-row gap-3">
+            <label for="search-area" class="sr-only">Nama lokasi atau perumahan</label>
+            <input id="search-area" type="text" x-model="searchArea" placeholder="Ketik Muncung, Kemiri, Rajeg, Puri, atau nama perumahan..." class="w-full px-5 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-red-400" />
+            <button type="submit" class="px-8 py-3.5 font-bold bg-red-600 hover:bg-red-700 active:scale-95 text-white rounded-xl shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span>Cek Area</span>
+            </button>
+          </form>
+
+          <template x-if="coverageResult">
+            <div class="mt-6 p-5 rounded-2xl border transition-all"
+                 :class="coverageResult.status === 'success' ? 'bg-emerald-950/80 border-emerald-500/60 text-emerald-100' : 'bg-slate-800/80 border-slate-700 text-slate-200'">
+              <div class="flex items-start gap-3">
+                <svg x-show="coverageResult.status === 'success'" class="w-6 h-6 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <svg x-show="coverageResult.status !== 'success'" class="w-6 h-6 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div class="flex-1">
+                  <h4 class="font-bold text-sm text-white" x-text="coverageResult.title || 'Pemberitahuan'"></h4>
+                  <p class="text-xs mt-1 leading-relaxed" x-text="coverageResult.message"></p>
+                  <div class="mt-4 flex flex-wrap gap-2.5" x-show="coverageResult.status === 'success'">
+                    <button type="button" @click="activeArea = coverageResult.tag; document.getElementById('paket').scrollIntoView({ behavior: 'smooth' })"
+                            class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer">
+                      Lihat Paket Area <span x-text="coverageResult.tag"></span> →
+                    </button>
+                    <a href="#daftar" class="px-4 py-2 bg-white/20 hover:bg-white/30 text-white font-bold text-xs rounded-xl transition-all">Lanjut Pasang Baru ↓</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan Bisnis B2B -->
+  <section class="py-20 bg-slate-900 text-white relative overflow-hidden" data-aos="fade-up">
+    <div class="absolute inset-0 bg-[radial-gradient(#dc2626_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-bold uppercase tracking-wider">Solusi Korporat & Kemitraan</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">Layanan Dedicated Internet & Solusi Jaringan Bisnis</h2>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">Dirancang khusus untuk mendukung operasional kantor, instansi pendidikan, kawasan industri, pergudangan, hingga kemitraan RT/RW Net dengan rasio simetris murni 1:1 CIR.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-red-600/30 text-red-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div><h4 class="font-bold text-sm text-white">Bandwidth 1:1 CIR Murni</h4><p class="text-xs text-slate-400 mt-1">Kecepatan terjamin tanpa dibagi dengan pelanggan residensial lain.</p></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-red-600/30 text-red-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <div><h4 class="font-bold text-sm text-white">Service Level Agreement 99.9%</h4><p class="text-xs text-slate-400 mt-1">Jaminan keandalan koneksi dengan kompensasi downtime resmi.</p></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-red-600/30 text-red-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+              </div>
+              <div><h4 class="font-bold text-sm text-white">Alokasi IP Public Static</h4><p class="text-xs text-slate-400 mt-1">Memudahkan setup server kantor, CCTV online, VPN, & sistem ERP.</p></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-red-600/30 text-red-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+              <div><h4 class="font-bold text-sm text-white">Priority NOC Support 24/7</h4><p class="text-xs text-slate-400 mt-1">Dedicated engineer yang siap merespon dalam hitungan menit.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-800 to-slate-950 border border-red-500/20 shadow-2xl space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-bold">Kemitraan & Custom Bandwidth</div>
+            <h3 class="text-2xl font-black text-white">Konsultasikan Kebutuhan Jaringan Kantor Anda</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">Dapatkan proposal penawaran resmi, paket multi-point FO, dan skema kemitraan RT/RW Net yang disesuaikan dengan anggaran perusahaan Anda.</p>
+            <div class="space-y-3 pt-2">
+              <a :href="waUrl('Halo Admin Real Data Solusindo, saya ingin konsultasi layanan Internet Dedicated / Kemitraan Bisnis.')"
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full py-4 px-6 text-center font-bold text-white bg-red-600 hover:bg-red-700 active:scale-95 rounded-2xl shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.586 1.771.884 2.802.884 3.178 0 5.765-2.587 5.766-5.766 0-3.18-2.587-5.771-5.772-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.527 3.659 1.442 5.174L2 22l4.981-1.306C8.423 21.536 10.155 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                <span>Konsultasi Kebutuhan Bisnis</span>
+              </a>
+              <p class="text-center text-[11px] text-slate-400">Tim Corporate Account Executive kami akan menghubungi Anda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Pendaftaran Pasang Baru -->
+  <section id="daftar" class="py-20 bg-white" data-aos="fade-up">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-100 px-3.5 py-1.5 rounded-full">Registrasi Online</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">Formulir Pasang Baru</h2>
+          <p class="text-sm text-slate-600 mt-2">Isi data berikut, lalu kirimkan langsung ke WhatsApp admin untuk penjadwalan survei.</p>
+        </div>
+
+        <form @submit.prevent="submitRegistration" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-name" class="sr-only">Nama Lengkap</label>
+              <input id="reg-name" type="text" x-model="form.name" required placeholder="Nama Lengkap" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="reg-phone" class="sr-only">Nomor WhatsApp</label>
+              <input id="reg-phone" type="tel" x-model="form.phone" required placeholder="Nomor WhatsApp (08...)" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label for="reg-package" class="sr-only">Pilih Paket Internet</label>
+            <select id="reg-package" x-model="form.packageName" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+              <template x-for="pkg in packages" :key="pkg.id">
+                <option :value="pkg.name" x-text="`${pkg.name} (${pkg.speed} - Rp ${formatPrice(pkg.price)})`"></option>
+              </template>
+            </select>
+          </div>
+          <div>
+            <label for="reg-address" class="sr-only">Alamat Lengkap Pemasangan</label>
+            <textarea id="reg-address" x-model="form.address" required rows="3" placeholder="Alamat Lengkap Pemasangan (RT/RW, Desa, Patokan)" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none"></textarea>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <label for="reg-coordinates" class="sr-only">Koordinat Lokasi</label>
+            <input id="reg-coordinates" type="text" x-model="form.coordinates" placeholder="Koordinat Lokasi (Opsional)" class="flex-1 px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <button type="button" @click="detectLocation" class="px-5 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold cursor-pointer transition-colors">
+              📍 Ambil Lokasi Otomatis
+            </button>
+          </div>
+          <p x-show="geoStatus" x-cloak class="text-xs text-slate-600" x-text="geoStatus"></p>
+          <p x-show="formError" x-cloak class="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5" x-text="formError"></p>
+          <div x-show="fallbackWaUrl" x-cloak class="text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2.5">
+            Popup WhatsApp diblokir browser. <a :href="fallbackWaUrl" target="_blank" rel="noopener noreferrer" class="underline font-bold">Klik di sini untuk membuka WhatsApp</a>.
+          </div>
+          <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 cursor-pointer transition-all">
+            Kirim Pendaftaran via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni Lokal -->
+  <section class="py-20 bg-slate-50 border-t border-slate-200" data-aos="fade-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-100/60 px-3.5 py-1.5 rounded-full">Testimoni Pengguna</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Dipercaya Ribuan Warga & Pelaku Usaha</h2>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">Kisah nyata dari pelanggan kami di berbagai wilayah jangkauan jaringan Real Data Solusindo.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div data-aos="fade-up" data-aos-delay="100" class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-red-200 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 bintang">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed italic mb-6">"Pakai paket Muncung 10M buat WFH dan zoom meeting harian lancar banget tanpa jeda. Pas ada kabel kendor di jalan, lapor lewat web langsung didatengin teknisi siangnya. Mantap pelayanannya!"</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div><h4 class="font-bold text-sm text-slate-900">Haji Sulaiman</h4><p class="text-xs text-slate-500">Warga Kp. Muncung, Kronjo</p></div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Terverifikasi</span>
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200" class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-red-200 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 bintang">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed italic mb-6">"Di rumah ada 6 HP aktif dan 1 Smart TV nonton Netflix barengan, tetap stabil gak buffering. Bayar tagihannya juga simpel dan cepat."</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div><h4 class="font-bold text-sm text-slate-900">Rina Handayani</h4><p class="text-xs text-slate-500">Perumahan Area Kemiri</p></div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Terverifikasi</span>
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-red-200 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="5 bintang">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed italic mb-6">"Kami pakai paket kantor untuk sambungan CCTV cloud 8 channel dan transaksi kasir POS di resto kami kawasan Rajeg. Uptime-nya benar-benar di atas 99%, sangat bisa diandalkan."</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div><h4 class="font-bold text-sm text-slate-900">Bambang Irawan</h4><p class="text-xs text-slate-500">Pengelola Usaha, Rajeg</p></div>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Terverifikasi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="py-20 bg-white" data-aos="fade-up">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3.5 py-1.5 rounded-full">Pusat Informasi</span>
+        <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Pertanyaan yang Sering Diajukan</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">Informasi lengkap seputar instalasi, peminjaman modem, dan layanan operasional kami.</p>
+      </div>
+      <div class="space-y-4">
+        <template x-for="item in faqs" :key="item.id">
+          <div class="border border-slate-200/90 rounded-2xl overflow-hidden bg-slate-50/50 transition-all">
+            <button type="button" @click="selectedFaq = (selectedFaq === item.id ? null : item.id)"
+              class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-red-600 transition-colors cursor-pointer focus:outline-none">
+              <span class="text-base" x-text="item.q"></span>
+              <div class="w-8 h-8 rounded-full bg-slate-200/60 flex items-center justify-center flex-shrink-0 text-slate-600 transition-transform duration-300"
+                   :class="selectedFaq === item.id ? 'rotate-180 bg-red-100 text-red-600' : ''">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div x-show="selectedFaq === item.id" x-cloak class="px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+              <p x-text="item.a"></p>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-16 bg-gradient-to-r from-red-700 via-rose-600 to-red-800 text-white relative overflow-hidden" data-aos="zoom-in">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-10"></div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">Gabung Bersama Kami</span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">Siap Beralih ke Internet Fiber Optik Tanpa Batas?</h2>
+      <p class="text-red-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">Dapatkan koneksi stabil simetris 1:1, bebas FUP kuota, dan gratis sewa modem ONT. Konsultasi langsung dengan tim kami untuk cek tiang ODP terdekat.</p>
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#daftar" class="w-full sm:w-auto px-8 py-3.5 text-base font-bold text-red-700 bg-white hover:bg-slate-100 rounded-xl shadow-xl transition-all">Daftar Pasang Baru Sekarang</a>
+        <a :href="waUrl('Halo Admin Real Data Solusindo, saya ingin tanya seputar pasang internet baru.')"
+           target="_blank" rel="noopener noreferrer"
+           class="w-full sm:w-auto px-8 py-3.5 text-base font-bold text-white bg-black/25 hover:bg-black/35 border border-white/30 rounded-xl transition-all flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.586 1.771.884 2.802.884 3.178 0 5.765-2.587 5.766-5.766 0-3.18-2.587-5.771-5.772-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.527 3.659 1.442 5.174L2 22l4.981-1.306C8.423 21.536 10.155 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          <span>Tanya Admin via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Lapor Gangguan -->
+  <div x-show="ticketModal" x-cloak role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" @click.self="ticketModal = false">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 id="ticket-modal-title" class="text-lg font-extrabold text-slate-900">Lapor Gangguan</h3>
+        </div>
+        <button @click="ticketModal = false" aria-label="Tutup modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+      </div>
+      <form @submit.prevent="submitTicket" class="space-y-3">
+        <div>
+          <label for="ticket-id" class="sr-only">ID Pelanggan</label>
+          <input id="ticket-id" type="text" x-model="ticket.customerId" placeholder="ID Pelanggan (Opsional)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label for="ticket-name" class="sr-only">Nama Pelanggan</label>
+          <input id="ticket-name" type="text" x-model="ticket.name" required placeholder="Nama Pelanggan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label for="ticket-issue" class="sr-only">Keluhan</label>
+          <textarea id="ticket-issue" x-model="ticket.issue" required rows="3" placeholder="Jelaskan kendala Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+        </div>
+        <div x-show="ticketFallbackUrl" x-cloak class="text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2.5">
+          Popup WhatsApp diblokir. <a :href="ticketFallbackUrl" target="_blank" rel="noopener noreferrer" class="underline font-bold">Klik di sini untuk mengirim laporan</a>.
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" @click="ticketModal = false" class="px-4 py-2 text-sm rounded-xl bg-slate-100 cursor-pointer">Batal</button>
+          <button type="submit" class="px-5 py-2 text-sm font-bold rounded-xl bg-red-600 hover:bg-red-700 text-white cursor-pointer">Kirim ke WA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Syarat & Ketentuan / Kebijakan Privasi -->
+  <div x-show="legalModal" x-cloak role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" @click.self="legalModal = null">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="legal-modal-title" class="text-lg font-extrabold text-slate-900" x-text="legalModal === 'terms' ? 'Syarat & Ketentuan' : 'Kebijakan Privasi'"></h3>
+        <button @click="legalModal = null" aria-label="Tutup modal" class="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
+      </div>
+      <div class="text-sm text-slate-600 space-y-3 leading-relaxed">
+        <template x-if="legalModal === 'terms'">
+          <div class="space-y-2">
+            <p>1. Pemasangan layanan bergantung pada ketersediaan jaringan dan tiang ODP terdekat di lokasi pelanggan.</p>
+            <p>2. Perangkat ONT/modem dipinjamkan selama masa berlangganan aktif dan wajib dikembalikan apabila berhenti berlangganan.</p>
+            <p>3. Pembayaran iuran bulanan dilakukan sesuai siklus tagihan yang disepakati saat aktivasi.</p>
+          </div>
+        </template>
+        <template x-if="legalModal === 'privacy'">
+          <div class="space-y-2">
+            <p>1. Data nama, nomor WhatsApp, alamat, dan koordinat lokasi hanya digunakan untuk keperluan survei, instalasi, dan layanan dukungan teknis PT Real Data Solusindo.</p>
+            <p>2. Kami tidak menjual atau membagikan data pribadi pelanggan kepada pihak ketiga di luar kebutuhan operasional jaringan.</p>
+          </div>
+        </template>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" @click="legalModal = null" class="px-5 py-2 text-sm font-bold rounded-xl bg-slate-900 text-white cursor-pointer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp CS Button -->
+  <a :href="waUrl('Halo Admin Real Data Solusindo, saya ingin bertanya seputar layanan internet.')"
+     target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 group"
+     aria-label="Hubungi WhatsApp Customer Care">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.586 1.771.884 2.802.884 3.178 0 5.765-2.587 5.766-5.766 0-3.18-2.587-5.771-5.772-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.527 3.659 1.442 5.174L2 22l4.981-1.306C8.423 21.536 10.155 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    <span class="absolute right-16 bg-slate-900/90 text-white text-xs font-bold py-1.5 px-3 rounded-xl shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
+      Chat WhatsApp CS
+    </span>
+  </a>
+
+  <!-- Footer Korporat -->
+  <footer class="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center"><img src="/images/logo.png" alt="Logo" class="w-full h-full object-contain" /></div>
+            <span class="text-xl font-black text-white tracking-tight">REAL DATA <span class="text-red-500">SOLUSINDO</span></span>
+          </div>
+          <p class="mt-4 text-xs text-slate-400 leading-relaxed">
+            <strong class="text-slate-300">PT Real Data Solusindo</strong> adalah perusahaan penyedia jasa layanan internet fiber optik berkecepatan tinggi, simetris, dan terjangkau.
+          </p>
+          <div class="mt-4 text-xs text-slate-400 space-y-1">
+            <p>📍 Jl. Raya Muncung - Kronjo, Tangerang, Banten</p>
+            <p>🕒 Jam NOC & Support: 24 Jam Nonstop</p>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigasi Utama</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-red-400">Beranda</a></li>
+            <li><a href="#keunggulan" class="hover:text-red-400">Keunggulan Jaringan</a></li>
+            <li><a href="#paket" class="hover:text-red-400">Daftar Paket Internet</a></li>
+            <li><a href="#jangkauan" class="hover:text-red-400">Peta Jangkauan Tiang ODP</a></li>
+            <li><a href="#faq" class="hover:text-red-400">Pertanyaan Umum (FAQ)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Layanan & Bantuan</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button @click="ticketModal = true" class="hover:text-red-400 cursor-pointer">Lapor Gangguan Jaringan</button></li>
+            <li><a href="#daftar" class="hover:text-red-400">Pasang Baru Mandiri</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Hubungi Kami</h4>
+          <p class="text-sm leading-relaxed text-slate-400">
+            WhatsApp CS: <span class="text-white font-medium">+62 812-9395-8590</span><br />
+            Email Support: <span class="text-white font-medium">support@datarealsolution.net</span><br />
+            NOC Hotline: <span class="text-white font-medium">Ready 24/7 Standby</span><br />
+            Wilayah: Tangerang, Kronjo, Muncung, Kemiri, Rajeg, Brebes, dsk.
+          </p>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 PT Real Data Solusindo. Seluruh hak cipta dilindungi undang-undang.</p>
+        <div class="flex gap-6">
+          <button type="button" @click="legalModal = 'terms'" class="hover:text-slate-400 cursor-pointer">Syarat & Ketentuan</button>
+          <button type="button" @click="legalModal = 'privacy'" class="hover:text-slate-400 cursor-pointer">Kebijakan Privasi</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

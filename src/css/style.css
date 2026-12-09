@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+[x-cloak] {
+  display: none !important;
+}
